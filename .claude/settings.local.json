@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(artifact-design)",
+      "Skill(artifact-design:*)",
+      "Bash(gh auth *)",
+      "Bash(git --version)",
+      "Read(//opt/homebrew/bin/**)",
+      "Bash(git config *)",
+      "Read(//Users/macbook/**)",
+      "Bash(timeout 5 git credential-osxkeychain get)"
+    ]
+  }
+}

@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hướng dẫn tập yoga tại nhà theo lộ trình 90 ngày — tập đúng, tập đủ, tập đều chỉ 20–30 phút mỗi ngày.">
+<meta property="og:title" content="Hà An Yoga — Tập Yoga Tại Nhà Theo Lộ Trình 90 Ngày">
+<meta property="og:description" content="Tập đúng, tập đủ, tập đều — 20 phút mỗi ngày ngay tại phòng khách. 6 khóa video, sổ tay và nhóm kín đồng hành.">
+<meta property="og:image" content="https://cuongproai.github.io/yoga-tai-nha/img/og.jpg">
+<meta property="og:url" content="https://cuongproai.github.io/yoga-tai-nha/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23E4B25D' stroke-width='7' stroke-linecap='round' stroke-dasharray='118 33' transform='rotate(-60 32 32)'/%3E%3C/svg%3E">
 <title>Hà An Yoga — Tập Yoga Tại Nhà Theo Lộ Trình</title>
 <style>
 :root{
@@ -99,20 +106,25 @@ h1 em{font:italic 500 .94em var(--serif);color:var(--accent);letter-spacing:0}
 .stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .stat span{font-size:12.5px;color:var(--faint)}
 
-/* Breathing circle */
-.breath{display:grid;place-items:center;position:relative;min-height:320px}
-.breath-ring{
-  width:230px;height:230px;border-radius:50%;display:grid;place-items:center;text-align:center;
-  border:1px solid rgba(169,199,163,.5);
-  box-shadow:0 0 0 34px rgba(169,199,163,.07),0 0 0 72px rgba(169,199,163,.04),0 0 90px rgba(228,178,93,.07) inset;
-  animation:breathe 9s ease-in-out infinite;
-  background:radial-gradient(circle,rgba(169,199,163,.09),transparent 70%);
+/* Hero visual + breathing circle */
+.hero-visual{position:relative;max-width:430px;justify-self:end}
+.hero-visual img{
+  display:block;width:100%;height:auto;border-radius:20px;
+  border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);
 }
-.breath-ring .b1{font:italic 500 19px var(--serif);color:var(--sage)}
-.breath-ring .b2{font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.breath-ring{
+  position:absolute;left:-38px;bottom:-30px;
+  width:158px;height:158px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  border:1px solid rgba(169,199,163,.55);
+  background:rgba(14,21,18,.78);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 18px rgba(169,199,163,.07),0 0 0 40px rgba(169,199,163,.04);
+  animation:breathe 9s ease-in-out infinite;
+}
+.breath-ring .b1{font:italic 500 14.5px var(--serif);color:var(--sage)}
+.breath-ring .b2{font-size:8.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-top:5px}
 @keyframes breathe{
-  0%,100%{transform:scale(.92)}
-  45%,55%{transform:scale(1.08)}
+  0%,100%{transform:scale(.94)}
+  45%,55%{transform:scale(1.06)}
 }
 
 /* ===== Sections ===== */
@@ -240,17 +252,15 @@ h2 em{font:italic 500 1em var(--serif);color:var(--sage)}
 .coach-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
 .coach-photo{
   aspect-ratio:4/5;border-radius:18px;border:1px solid var(--line);
-  background:
-    radial-gradient(circle at 30% 20%,rgba(228,178,93,.14),transparent 55%),
-    linear-gradient(165deg,#22352A,#0E1712);
-  display:grid;place-items:center;position:relative;overflow:hidden;
+  position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);
 }
-.coach-photo::before{
-  content:"";position:absolute;width:210px;height:210px;border-radius:50%;
-  border:1px solid rgba(169,199,163,.3);box-shadow:0 0 0 34px rgba(169,199,163,.06);
+.coach-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.coach-note{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  background:rgba(14,21,18,.72);backdrop-filter:blur(4px);
+  border-radius:99px;padding:6px 14px;
 }
-.coach-initials{font:italic 600 64px var(--serif);color:var(--sage);position:relative}
-.coach-note{position:absolute;bottom:14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
 .coach-chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
 .coach-chip{
   font-size:12px;font-weight:600;color:var(--sage);
@@ -266,6 +276,10 @@ h2 em{font:italic 500 1em var(--serif);color:var(--sage)}
 .tes{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:26px 24px;display:flex;flex-direction:column;gap:16px;
+}
+.tes::before{
+  content:"\201C";font:italic 700 46px/0.6 var(--serif);color:var(--accent);
+  height:18px;
 }
 .tes .stars{color:var(--accent);letter-spacing:2px;font-size:13px}
 .tes p{margin:0;font:italic 500 15.5px/1.65 var(--serif);color:var(--ink)}
@@ -310,6 +324,7 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
 .final .wrap{position:relative}
 .final h2{margin-bottom:14px}
 .final .sec-sub{max-width:52ch;margin:0 auto 30px}
+.final .enso{display:block;margin:0 auto 18px;opacity:.9}
 
 /* Footer */
 .foot{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:13px}
@@ -338,8 +353,8 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
 /* ===== Responsive ===== */
 @media (max-width:960px){
   .hero-in{grid-template-columns:1fr;padding:52px 0 60px}
-  .breath{min-height:260px;order:-1}
-  .breath-ring{width:180px;height:180px}
+  .hero-visual{max-width:340px;justify-self:center;order:-1;margin-bottom:14px}
+  .breath-ring{left:auto;right:-20px;bottom:-24px;width:132px;height:132px}
   .pain-grid,.tes-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .offer-grid,.coach-grid{grid-template-columns:1fr;gap:32px}
@@ -399,8 +414,9 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
         <div class="stat"><b>62</b><span>bài học theo lộ trình</span></div>
       </div>
     </div>
-    <div class="breath" aria-hidden="true">
-      <div class="breath-ring">
+    <div class="hero-visual">
+      <img src="img/hero-zen.jpg" alt="Người ngồi thiền trước vầng mặt trời mọc giữa núi đồi" width="1400" height="1750">
+      <div class="breath-ring" aria-hidden="true">
         <div>
           <div class="b1">Hít vào… thở ra</div>
           <div class="b2">20 phút mỗi ngày</div>
@@ -630,7 +646,7 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
 <section class="pain">
   <div class="wrap coach-grid">
     <div class="coach-photo reveal">
-      <span class="coach-initials">Hà An</span>
+      <img src="img/coach.jpg" alt="Bóng người tập thế cây dưới ánh trăng" width="1000" height="1250">
       <span class="coach-note">Thay bằng ảnh thật của bạn</span>
     </div>
     <div class="reveal">
@@ -718,6 +734,7 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
 <!-- ===== Final CTA ===== -->
 <section class="final" id="lien-he">
   <div class="wrap reveal">
+    <svg class="enso" width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="#E4B25D" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="118 33" transform="rotate(-60 32 32)"/></svg>
     <p class="sec-eyebrow">Bắt đầu hôm nay</p>
     <h2>Sẵn sàng cho <em>90 ngày thay đổi?</em></h2>
     <p class="sec-sub">Nhắn Zalo để được tư vấn lộ trình phù hợp với thể trạng của bạn — trả lời trong 5 phút, kể cả cuối tuần.</p>

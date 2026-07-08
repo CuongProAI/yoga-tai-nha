@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hà An Yoga — Khu Học Viên</title>
+<style>
+:root{
+  --ground:#0E1512;
+  --panel:#131C17;
+  --card:#18231D;
+  --line:#26332B;
+  --ink:#EDF4EE;
+  --muted:#93A79B;
+  --faint:#6B7F72;
+  --accent:#E4B25D;
+  --accent-soft:rgba(228,178,93,.35);
+  --accent-ink:#231A08;
+  --sage:#A9C7A3;
+  --zalo:#0068FF;
+  --radius:14px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font:15px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+svg{flex:none}
+
+/* ===== Sidebar ===== */
+.side{
+  position:fixed;inset:0 auto 0 0;width:260px;z-index:20;
+  background:var(--panel);border-right:1px solid var(--line);
+  padding:24px 16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;
+}
+.brand{display:flex;flex-direction:column;gap:2px;padding:0 8px 18px}
+.brand-script{font:italic 600 26px/1.1 var(--serif);letter-spacing:.01em}
+.brand-tag{font:600 10px/1 var(--sans);letter-spacing:.28em;color:var(--sage);text-transform:uppercase;margin-top:4px}
+.me{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+}
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex:none;
+  background:linear-gradient(150deg,#3E5A46,#22352A);
+  display:grid;place-items:center;font-weight:700;color:var(--sage);
+}
+.me-name{font-weight:700;line-height:1.2}
+.me-mail{font-size:11.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;max-width:140px;white-space:nowrap}
+.chip-role{
+  display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(169,199,163,.14);color:var(--sage);border-radius:99px;padding:2px 8px;margin:2px 0;
+}
+.menu-label{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);padding:14px 10px 4px}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu a{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;
+  color:var(--muted);border:1px solid transparent;transition:background .15s,color .15s;
+}
+.menu a:hover{background:rgba(169,199,163,.07);color:var(--ink)}
+.menu a.active{
+  background:rgba(228,178,93,.10);border-color:var(--accent-soft);color:var(--accent);font-weight:600;
+}
+.side-foot{margin-top:auto;padding:16px 10px 4px;font-size:11px;color:var(--faint)}
+
+/* ===== Topbar ===== */
+.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column}
+.top{
+  position:sticky;top:0;z-index:15;
+  display:flex;align-items:center;gap:24px;
+  padding:14px 36px;border-bottom:1px solid var(--line);
+  background:rgba(14,21,18,.88);backdrop-filter:blur(12px);
+}
+.gift{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;color:var(--accent);
+  border:1px solid var(--accent-soft);border-radius:99px;padding:7px 14px;
+  transition:background .15s;
+}
+.gift:hover{background:rgba(228,178,93,.10)}
+.top-nav{display:flex;gap:28px;margin-left:auto}
+.top-nav a{
+  font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:6px 0;border-bottom:2px solid transparent;transition:color .15s;
+}
+.top-nav a:hover{color:var(--ink)}
+.top-nav a.active{color:var(--ink);border-bottom-color:var(--accent)}
+.acct{display:flex;align-items:center;gap:10px;margin-left:8px;text-align:right}
+.acct-name{font-weight:700;font-size:13.5px;line-height:1.15}
+.acct-sub{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* ===== Content ===== */
+.content{padding:36px;max-width:1240px;width:100%;margin:0 auto;flex:1}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:0 0 24px;color:var(--muted);max-width:62ch}
+
+.unlock{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px 20px;border-radius:var(--radius);
+  border:1px solid var(--accent-soft);
+  background:linear-gradient(90deg,rgba(228,178,93,.10),rgba(228,178,93,.02));
+  margin-bottom:16px;
+}
+.unlock-icon{color:var(--accent)}
+.unlock p{margin:0;flex:1;min-width:260px;color:var(--muted)}
+.unlock b{color:var(--ink)}
+.unlock-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border-radius:99px;
+  padding:10px 20px;font-weight:700;font-size:13.5px;border:1px solid transparent;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--accent);color:var(--accent-ink)}
+.btn-gold:hover{box-shadow:0 6px 20px rgba(228,178,93,.25)}
+.btn-ghost{border-color:var(--accent-soft);color:var(--accent);background:transparent}
+.btn-ghost:hover{background:rgba(228,178,93,.08)}
+
+.progress{
+  display:flex;align-items:center;gap:18px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 20px;margin-bottom:32px;font-size:13.5px;
+}
+.progress-label{color:var(--muted);white-space:nowrap}
+.progress-label b{color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:6px;border-radius:99px;background:#223028;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--sage),var(--accent))}
+.progress-count{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ===== Grid & cards ===== */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));
+  gap:22px;margin-bottom:48px;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-4px);border-color:#3A4C40;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card-special{border-color:var(--accent-soft);box-shadow:0 0 0 1px rgba(228,178,93,.18)}
+.card-special:hover{border-color:var(--accent)}
+
+.cover{
+  position:relative;aspect-ratio:4/5;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;
+  text-align:center;padding:24px 18px;
+}
+.chip{
+  position:absolute;top:12px;right:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;border-radius:99px;padding:5px 11px;
+  background:rgba(10,14,12,.72);color:var(--ink);backdrop-filter:blur(4px);
+}
+.chip-gold{background:var(--accent);color:var(--accent-ink)}
+.price{
+  position:absolute;left:12px;bottom:12px;z-index:2;
+  background:var(--accent);color:var(--accent-ink);
+  font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;
+  border-radius:99px;padding:6px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.cv-eyebrow{position:relative;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(238,244,238,.72)}
+.cv-big{position:relative;z-index:1;font-weight:800;font-size:27px;line-height:1.08;letter-spacing:.01em;text-wrap:balance}
+.cv-script{position:relative;z-index:1;font:italic 500 16.5px/1.35 var(--serif);color:var(--sage)}
+
+/* Cover variants */
+.cv-book{background:linear-gradient(165deg,#20301F,#0D1511 62%,#13201A)}
+.book-frame{
+  position:relative;z-index:1;width:82%;border:1px solid rgba(228,178,93,.45);border-radius:4px;
+  padding:26px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;
+  background:rgba(10,16,12,.35);
+}
+.book-frame .cv-script{color:var(--accent)}
+.book-brand{font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-top:8px}
+
+.cv-found{background:linear-gradient(165deg,#24382A,#101A13)}
+.cv-found::before{
+  content:"";position:absolute;width:130px;height:130px;border-radius:50%;
+  border:1px solid rgba(169,199,163,.28);
+  box-shadow:0 0 0 26px rgba(169,199,163,.07);
+}
+.cv-sun{background:linear-gradient(175deg,#38301B,#141109)}
+.cv-sun::before{
+  content:"";position:absolute;top:-56px;width:110px;height:110px;border-radius:50%;
+  background:rgba(228,178,93,.85);
+  box-shadow:0 0 0 22px rgba(228,178,93,.12),0 0 0 48px rgba(228,178,93,.06),0 0 0 78px rgba(228,178,93,.03);
+}
+.cv-spine{background:linear-gradient(165deg,#2A3532,#101615)}
+.cv-spine::before{
+  content:"";position:absolute;top:14%;bottom:14%;width:6px;border-radius:99px;
+  background-image:radial-gradient(circle 2.6px,rgba(169,199,163,.75) 96%,transparent);
+  background-size:6px 17px;background-repeat:repeat-y;
+}
+.cv-strong{background:linear-gradient(165deg,#33301E,#12100A)}
+.cv-strong .cv-big{font-size:33px;letter-spacing:.03em}
+.cv-zen{background:linear-gradient(165deg,#1E2C26,#0D1411)}
+.cv-zen::before{
+  content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+  border:2px solid rgba(238,244,238,.35);border-top-color:transparent;transform:rotate(35deg);
+}
+.cv-moon{background:linear-gradient(165deg,#1D2430,#0C0F16)}
+.cv-moon::before{
+  content:"";position:absolute;top:26px;right:30px;width:56px;height:56px;border-radius:50%;
+  background:#E9E4D4;box-shadow:0 0 34px rgba(233,228,212,.35);
+}
+.cv-moon::after{
+  content:"";position:absolute;top:20px;right:42px;width:52px;height:52px;border-radius:50%;
+  background:#161C27;
+}
+.cv-moon .cv-script{color:#9FB0CC}
+.cv-90{background:linear-gradient(165deg,#40331A,#181104 70%)}
+.cv-90 .cv-big{font-size:42px;color:var(--accent)}
+.cv-90::before{
+  content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+  border:1px solid rgba(228,178,93,.4);box-shadow:0 0 0 30px rgba(228,178,93,.06);
+}
+
+.card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.card-body h3{margin:0;font-size:16px;line-height:1.3}
+.meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.meta svg{color:var(--accent)}
+.rating{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.rating b{color:var(--ink)}
+.stars{color:var(--accent);letter-spacing:2px;font-size:12px}
+
+/* ===== Footer ===== */
+.foot{
+  border-top:1px solid var(--line);padding:22px 36px;color:var(--faint);font-size:12.5px;
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
+}
+
+/* ===== Zalo ===== */
+.zalo{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px}
+.zalo-pill{
+  display:flex;align-items:center;gap:8px;
+  background:#10202E;border:1px solid #1E3A52;color:#CFE3F5;
+  font-size:12.5px;font-weight:600;border-radius:99px;padding:9px 15px;
+}
+.zalo-dot{width:8px;height:8px;border-radius:50%;background:#3DDC84;flex:none}
+.zalo-btn{
+  width:52px;height:52px;border-radius:50%;border:none;background:var(--zalo);color:#fff;
+  font-weight:800;font-size:12px;display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(0,104,255,.4);transition:transform .15s;
+}
+.zalo-btn:hover{transform:scale(1.06)}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(6,10,8,.72);padding:20px}
+.modal.open{display:grid}
+.modal-card{
+  width:min(430px,100%);background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:30px 28px;position:relative;
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;background:none;border:none;color:var(--faint);
+  font-size:20px;line-height:1;padding:6px;border-radius:8px;
+}
+.modal-close:hover{color:var(--ink)}
+.modal-card h2{margin:0 0 6px;font-size:20px}
+.modal-card .hint{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+.pw-row{display:flex;gap:10px}
+.pw-row input{
+  flex:1;background:var(--ground);border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);padding:11px 14px;font:600 14px var(--sans);
+  letter-spacing:.08em;text-transform:uppercase;min-width:0;
+}
+.pw-row input::placeholder{color:var(--faint);text-transform:none;letter-spacing:0}
+.pw-row input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.pw-note{margin:14px 0 0;font-size:12.5px;color:var(--faint)}
+.pw-note.ok{color:var(--sage)}
+
+/* ===== Responsive ===== */
+.top .brand-mini{display:none}
+@media (max-width:980px){
+  .side{display:none}
+  .main{margin-left:0}
+  .top{padding:12px 20px;gap:14px;overflow-x:auto}
+  .top .brand-mini{display:block;font:italic 600 19px/1 var(--serif);white-space:nowrap}
+  .gift{display:none}
+  .content{padding:24px 20px}
+  .foot{padding:20px}
+}
+@media (max-width:640px){
+  .top-nav{gap:16px}
+  .acct{display:none}
+  h1{font-size:25px}
+  .zalo-pill{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Sidebar ===== -->
+<aside class="side">
+  <div class="brand">
+    <span class="brand-script">Hà An Yoga</span>
+    <span class="brand-tag">Tập Yoga Tại Nhà</span>
+  </div>
+
+  <div class="me">
+    <div class="avatar">M</div>
+    <div>
+      <div class="me-name">Minh Anh</div>
+      <span class="chip-role">Học viên</span>
+      <div class="me-mail">minhanh@gmail.com</div>
+    </div>
+  </div>
+
+  <div class="menu-label">Menu chính</div>
+  <nav class="menu">
+    <a href="#" class="active">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Khóa học
+    </a>
+    <a href="#">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Cộng đồng
+    </a>
+    <a href="#">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Tư vấn 1-kèm-1
+    </a>
+    <a href="#">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Hỗ trợ
+    </a>
+    <a href="#">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Đồng hành
+    </a>
+  </nav>
+
+  <div class="menu-label">Tài khoản</div>
+  <nav class="menu">
+    <a href="#" data-open-modal>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Nhập mật mã
+    </a>
+    <a href="#">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Đăng xuất
+    </a>
+  </nav>
+
+  <div class="side-foot">© 2026 Hà An Yoga</div>
+</aside>
+
+<!-- ===== Main ===== -->
+<div class="main">
+  <header class="top">
+    <span class="brand-mini">Hà An Yoga</span>
+    <a class="gift" href="#" data-open-modal>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      Kích hoạt quà
+    </a>
+    <nav class="top-nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="index.html#khoa-hoc">Chương trình</a>
+      <a href="hoc-vien.html" class="active">Học viện</a>
+      <a href="index.html#cam-nhan">Cộng đồng</a>
+    </nav>
+    <div class="acct">
+      <div>
+        <div class="acct-name">Minh Anh</div>
+        <div class="acct-sub">Học viên</div>
+      </div>
+      <div class="avatar">M</div>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1>Khóa học của tôi</h1>
+    <p class="sub">6 khóa theo lộ trình + Sổ Tay Yoga Tại Nhà và Lộ Trình 90 Ngày — tập đúng, tập đủ, tập đều ngay tại phòng khách của bạn.</p>
+
+    <div class="unlock">
+      <svg class="unlock-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <p>Bạn chưa mở khóa. <b>Đã có Sổ Tay Yoga Tại Nhà?</b> Nhập mật mã in ở trang cuối sổ tay để mở trọn 6 khóa — hoặc đăng ký Lộ Trình 90 Ngày để nhận mã ngay.</p>
+      <div class="unlock-actions">
+        <button class="btn btn-gold" data-open-modal>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Nhập mật mã
+        </button>
+        <a class="btn btn-ghost" href="index.html#dang-ky">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Đăng ký lộ trình
+        </a>
+      </div>
+    </div>
+
+    <div class="progress">
+      <span class="progress-label">Tiến độ lộ trình: <b>0%</b></span>
+      <div class="bar"><i style="width:0%"></i></div>
+      <span class="progress-count">0 / 6 chặng hoàn thành</span>
+    </div>
+
+    <section class="grid">
+
+      <article class="card">
+        <div class="cover cv-book">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <div class="book-frame">
+            <span class="cv-eyebrow">Sổ tay</span>
+            <span class="cv-big">Yoga<br>Tại Nhà</span>
+            <span class="cv-script">Tập đúng · Đủ · Đều</span>
+            <span class="book-brand">Hà An Yoga</span>
+          </div>
+          <span class="price">289.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Sổ Tay Yoga Tại Nhà</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Đọc sách · 168 trang
+          </div>
+          <div class="rating"><b>5.0</b> <span class="stars">★★★★★</span> (127 đánh giá)</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cover cv-found">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <span class="cv-eyebrow">Chặng 1</span>
+          <span class="cv-big">Nền Tảng</span>
+          <span class="cv-script">Hơi thở &amp; trụ vững</span>
+          <span class="price">149.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Yoga Nền Tảng</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            7 bài học
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cover cv-sun">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <span class="cv-eyebrow">Chặng 2</span>
+          <span class="cv-big">21 Ngày<br>Buổi Sáng</span>
+          <span class="cv-script">Chào mặt trời mỗi sớm</span>
+          <span class="price">199.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Yoga Buổi Sáng — 21 Ngày</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            21 bài học
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cover cv-spine">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <span class="cv-eyebrow">Chặng 3</span>
+          <span class="cv-big">Cổ · Vai · Gáy</span>
+          <span class="cv-script">Hết mỏi, ngồi thẳng lưng</span>
+          <span class="price">249.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Yoga Chữa Đau Cổ Vai Gáy</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            9 bài học
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cover cv-strong">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <span class="cv-eyebrow">Chặng 4</span>
+          <span class="cv-big">Săn Chắc</span>
+          <span class="cv-script">Đốt mỡ ngay tại nhà</span>
+          <span class="price">249.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Yoga Giảm Mỡ — Săn Chắc Toàn Thân</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            12 bài học
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cover cv-zen">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <span class="cv-eyebrow">Chặng 5</span>
+          <span class="cv-big">Thiền &amp; Thở</span>
+          <span class="cv-script">Tĩnh tâm giữa bộn bề</span>
+          <span class="price">129.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Thiền &amp; Hơi Thở</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            6 bài học
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cover cv-moon">
+          <span class="chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Khóa
+          </span>
+          <span class="cv-eyebrow">Chặng 6</span>
+          <span class="cv-big">Ngủ Sâu</span>
+          <span class="cv-script">Thả lỏng trước khi ngủ</span>
+          <span class="price">149.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Yoga Giấc Ngủ Sâu</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            7 bài học
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-special">
+        <div class="cover cv-90">
+          <span class="chip chip-gold">Đặc biệt</span>
+          <span class="cv-eyebrow">Trọn bộ hệ thống</span>
+          <span class="cv-big">90 Ngày</span>
+          <span class="cv-script">Đổi thói quen, đổi vóc dáng</span>
+          <span class="price">990.000đ</span>
+        </div>
+        <div class="card-body">
+          <h3>Lộ Trình 90 Ngày</h3>
+          <div class="meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            62 bài học · Nhóm kín Zalo
+          </div>
+          <div class="rating"><b>4.9</b> <span class="stars">★★★★★</span> (86 đánh giá)</div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Hà An Yoga — Tập yoga tại nhà, đúng cách và bền vững.</span>
+    <span>Zalo 09xx xxx xxx · haanyoga@gmail.com</span>
+  </footer>
+</div>
+
+<!-- ===== Zalo float ===== -->
+<div class="zalo">
+  <div class="zalo-pill"><span class="zalo-dot"></span> Nhắn Zalo · Rep ngay 24/7</div>
+  <button class="zalo-btn" type="button" aria-label="Nhắn Zalo">Zalo</button>
+</div>
+
+<!-- ===== Modal mật mã ===== -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" aria-label="Đóng" data-close-modal>×</button>
+    <h2 id="pwTitle">Nhập mật mã từ Sổ Tay</h2>
+    <p class="hint">Mật mã được in ở trang cuối <b>Sổ Tay Yoga Tại Nhà</b>. Nhập đúng mã để mở trọn 6 khóa theo lộ trình.</p>
+    <form class="pw-row" id="pwForm">
+      <input id="pwInput" type="text" placeholder="VD: YOGA-1234" autocomplete="off">
+      <button class="btn btn-gold" type="submit">Mở khóa</button>
+    </form>
+    <p class="pw-note" id="pwNote">Chưa có sổ tay? Đăng ký Lộ Trình 90 Ngày để nhận mã ngay hôm nay.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var modal=document.getElementById('pwModal');
+  var input=document.getElementById('pwInput');
+  var note=document.getElementById('pwNote');
+
+  function open(e){e.preventDefault();modal.classList.add('open');setTimeout(function(){input.focus();},50);}
+  function close(){modal.classList.remove('open');}
+
+  document.querySelectorAll('[data-open-modal]').forEach(function(el){el.addEventListener('click',open);});
+  document.querySelectorAll('[data-close-modal]').forEach(function(el){el.addEventListener('click',close);});
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  document.getElementById('pwForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim();
+    if(!v){note.textContent='Bạn chưa nhập mã — kiểm tra trang cuối sổ tay nhé.';note.classList.remove('ok');return;}
+    note.textContent='Bản demo: mã "'+v+'" đã được ghi nhận. Kết nối hệ thống học viên của bạn tại bước triển khai.';
+    note.classList.add('ok');
+  });
+})();
+</script>
+
+</body>
+</html>

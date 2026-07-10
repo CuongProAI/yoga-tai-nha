@@ -10,6 +10,7 @@
 <meta property="og:url" content="https://cuongproai.github.io/yoga-tai-nha/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1512">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23E4B25D' stroke-width='7' stroke-linecap='round' stroke-dasharray='118 33' transform='rotate(-60 32 32)'/%3E%3C/svg%3E">
 <title>Hà An Yoga — Tập Yoga Tại Nhà Theo Lộ Trình</title>
 <style>
@@ -129,6 +130,7 @@ h1 em{font:italic 500 .94em var(--serif);color:var(--accent);letter-spacing:0}
 
 /* ===== Sections ===== */
 section{padding:76px 0}
+section[id],[id="lien-he"]{scroll-margin-top:72px}
 .sec-head{max-width:640px;margin:0 0 42px}
 .sec-eyebrow{
   font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);
@@ -415,7 +417,7 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
       </div>
     </div>
     <div class="hero-visual">
-      <img src="img/hero-zen.jpg" alt="Người ngồi thiền trước vầng mặt trời mọc giữa núi đồi" width="1400" height="1750">
+      <img src="img/hero-zen.jpg" alt="Người ngồi thiền trước vầng mặt trời mọc giữa núi đồi" width="1400" height="1750" fetchpriority="high">
       <div class="breath-ring" aria-hidden="true">
         <div>
           <div class="b1">Hít vào… thở ra</div>
@@ -646,7 +648,7 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
 <section class="pain">
   <div class="wrap coach-grid">
     <div class="coach-photo reveal">
-      <img src="img/coach.jpg" alt="Bóng người tập thế cây dưới ánh trăng" width="1000" height="1250">
+      <img src="img/coach.jpg" alt="Bóng người tập thế cây dưới ánh trăng" width="1000" height="1250" loading="lazy" decoding="async">
       <span class="coach-note">Thay bằng ảnh thật của bạn</span>
     </div>
     <div class="reveal">
@@ -752,7 +754,7 @@ details p{margin:0 0 18px;color:var(--muted);font-size:14.5px;max-width:64ch}
 <!-- ===== Zalo float ===== -->
 <div class="zalo">
   <div class="zalo-pill"><span class="zalo-dot"></span> Nhắn Zalo · Rep ngay 24/7</div>
-  <button class="zalo-btn" type="button" aria-label="Nhắn Zalo">Zalo</button>
+  <a class="zalo-btn" href="#lien-he" aria-label="Nhắn Zalo — tới phần liên hệ">Zalo</a>
 </div>
 
 <script>
